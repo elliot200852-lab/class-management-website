@@ -130,12 +130,12 @@ test('影片：YouTube 先畫播放鈕（不建 iframe）；其他 https 網址�
   const other = render([{ t: 'video', url: 'https://example.com/v' }]);
   assert.equal(findAll(other, 'a').length, 1);
   assert.equal(findAll(other, 'button').length, 0);
-  // 點了播放鈕才建 iframe，而且只指向 youtube-nocookie
+  // 點了播放鈕才建 iframe，而且只指向 www.youtube.com
   const btn = findAll(yt, 'button')[0];
   btn.click();
   const frames = findAll(yt, 'iframe');
   assert.equal(frames.length, 1);
-  assert.match(frames[0].src, /^https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk\?/);
+  assert.match(frames[0].src, /^https:\/\/www\.youtube\.com\/embed\/abcdefghijk\?/);
   // 示範模式：點了只顯示說明，不建 iframe
   const demo = render([{ t: 'video', url: 'https://youtu.be/abcdefghijk' }], { demo: true });
   findAll(demo, 'button')[0].click();

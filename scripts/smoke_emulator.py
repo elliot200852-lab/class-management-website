@@ -671,8 +671,8 @@ def run_inner(manifest_path):
         C.ok(T.ev("document.querySelectorAll('.syllabus-card').length === 1 && document.querySelectorAll('.schedule').length === 1"),
              "導師｜課程頁：大綱卡與課表")
         T.ev("document.querySelector('.courses .blk-video-play').click()")
-        C.ok(T.wait("!!document.querySelector('.courses iframe[src^=\"https://www.youtube-nocookie.com/embed/SMOKE000003\"]')", 5),
-             "導師｜課程影片點了才建 youtube-nocookie 播放器")
+        C.ok(T.wait("!!document.querySelector('.courses iframe[src^=\"https://www.youtube.com/embed/SMOKE000003\"]')", 5),
+             "導師｜課程影片點了才建 YouTube 播放器")
         T.page.my_events(clear=True)   # 模擬器沒有網路也無所謂：只驗 iframe 的網址
         T.open("teacher.html", "導師專用")
         C.ok(T.ev("!!document.querySelector('.tool-card--records a[href=\"https://example.com/records\"]')"

@@ -2,7 +2,7 @@
 
    · 列表：albums.list（導師 albums.list.teacher，看得到下架的），依 order、日期排好。
    · 單本：albums/{slug}；格子用 photos.thumbs（一次 60 張、往下捲再載入；查詢結果本身就帶縮圖資料），
-     點開才讀顯示圖（燈箱）；影片一律是外部連結（YouTube 點了才載入 youtube-nocookie）；相簿留言。
+     點開才讀顯示圖（燈箱）；影片一律是外部連結（YouTube 點了才載入 YouTube 播放器）；相簿留言。
    · 沒有照片、也沒有外部連結的相簿 → 「尚未設定相簿連結」。 */
 (function (g) {
   'use strict';

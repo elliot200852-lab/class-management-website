@@ -7,7 +7,7 @@
      3. 連結只准 https:（CMW.text.safeUrl），一律 rel="noopener noreferrer"、另開分頁；
         javascript:、data:、http: 只剩文字。
      4. img 區塊：圖片來源由 Store.photoSrc 非同步填入；讀不到就畫灰框「這張照片讀不到」。
-     5. video 區塊：YouTube 網址先畫「▶ 播放」鈕，點了才建 youtube-nocookie 的 iframe；
+     5. video 區塊：YouTube 網址先畫「▶ 播放」鈕，點了才建 YouTube 的 iframe；
         其他 https 網址畫成連結卡。示範模式點了只顯示說明，不連任何外部網站。 */
 (function (g) {
   'use strict';
@@ -175,7 +175,7 @@
         }
         var frame = d.createElement('iframe');
         frame.className = 'blk-video-frame';
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
         frame.title = title || '影片';
         frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
         frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');

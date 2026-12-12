@@ -3,7 +3,7 @@
    讀：pages.byKind（kind 'course' 與 'schedule'；導師用 .teacher 版，看得到下架的）。
    每一份 course 單頁畫成一段：
      · 正文（blocks）
-     · 課程說明影片：data.videos，一律「點了才載入」——先畫一個預覽框，點了才建 youtube-nocookie 的播放器
+     · 課程說明影片：data.videos，一律「點了才載入」——先畫一個預覽框，點了才建 YouTube 的播放器
        （示範模式點了只顯示說明，不連任何外部網站）
      · 各科課程大綱：data.cards（這一區是老師手動維護的：在 data/courses/ 加一張卡、重新發布就會出現）
    schedule 單頁畫成課表。資料都是登入後才讀得到，不烘成靜態 HTML。 */

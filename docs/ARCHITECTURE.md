@@ -442,7 +442,7 @@ Session 變成 `ready` 後依角色補上項目。
 `<專案>.firebaseapp.com` 是同一個站，在設定檔裡寫導向會變成自己導向自己。導向由 `app.js` 做（§3.4）。
 
 **待補：完整的 `Content-Security-Policy`**（目前只有 `frame-ancestors`）：`script-src` 只放 `'self'` 與 Firebase SDK 的官方 CDN、
-`img-src 'self' data:`、`frame-src 'self'` 與 `https://www.youtube-nocookie.com`、`connect-src` 放 Firestore 與 Auth 的 API 網域；
+`img-src 'self' data:`、`frame-src 'self'` 與 `https://www.youtube.com`、`connect-src` 放 Firestore 與 Auth 的 API 網域；
 **必須先在 §8.4 的冒煙測試跑過真的登入流程才開**，少放一個網域登入就會壞。加的時候跟現有的 `frame-ancestors 'self'` 寫在同一個標頭裡。
 
 ---
@@ -485,7 +485,7 @@ Span = { text: string, b?: true, i?: true, href?: string }  text ≤ 5,000 字�
    圖說 `<figcaption>` 用 `textContent`。拿不到就顯示「這張照片讀不到」的灰框，不留空白。
 7. `video` 區塊：網址是 YouTube（主機 `www.youtube.com`、`youtube.com`、`m.youtube.com`、`youtu.be`）而且影片 id 符合
    `^[A-Za-z0-9_-]{11}$` → 先畫一個 16:9 的預覽框（「縮圖」是 CSS 畫出來的，**不讀** YouTube 的縮圖、不連任何外部網站），
-   **點了才**建立指向 `https://www.youtube-nocookie.com/embed/<id>` 的 iframe；其他 https 網址 → 畫成連結卡（照第 5 條）。
+   **點了才**建立指向 `https://www.youtube.com/embed/<id>` 的 iframe；其他 https 網址 → 畫成連結卡（照第 5 條）。
    相簿的影片連結、課程頁的課程說明影片都走這一條（`CMW.blocks.render([{ t: 'video', … }])`）。
 
 ### 4.3 純文字（留言、部落格文章與對話串、摘要、圖說）
@@ -797,7 +797,7 @@ Pillow 一行 pip 指令，Mac 與 Windows 都有官方預先編好的套件。`
    （`signInWithCredential`，走 Store 用的同一個 SDK 實例）登入：導師、學生 A 家長（私密讀者）、學生 B 家長、同仁（座號 03）、名單外。
 4. 逐頁逐項驗（每一頁：畫完、零主控台錯誤、手機寬零溢出）：Session 解析（導師探針放行／被拒）、紀事列表與鎖頭卡、下架文章
    （導師看得到、家長「找不到」＋規則拒絕）、留言送出即時出現、已讀回條寫進資料庫（紀事與私密紀事）、導師已讀 X/N、
-   相簿格（查詢結果帶的縮圖）與燈箱（`photoSrc` 顯示圖）、課程影片點了才建 youtube-nocookie、導師專用頁、留言後台（集合群組）、
+   相簿格（查詢結果帶的縮圖）與燈箱（`photoSrc` 顯示圖）、課程影片點了才建 YouTube 播放器、導師專用頁、留言後台（集合群組）、
    家長發文批次（照片帶 EXIF 方向＋GPS → 資料庫裡的 JPEG 沒有 APP1、沒有 GPS、已轉正）、同一 `postId` 重送被拒、
    家長收起自己的留言而且改不回來、看不到別人座號（畫面不發查詢＋規則拒絕）、同仁讀不到對話串、名單外看到換帳號畫面、
    導師全班格未讀亮起／看過熄掉、代號對回「學生 A 家長（母）」、下架家長文章、收起留言；另外按一次「用 Google 帳號登入」，
